@@ -65,7 +65,7 @@ final class DatabaseSessionHandler implements
 
         $statement = $this->connection->prepare(
             'SELECT data
-             FROM sessions
+             FROM php_sessions
              WHERE id = :id
              AND last_activity > :expires_at
              LIMIT 1'
@@ -84,7 +84,7 @@ final class DatabaseSessionHandler implements
     public function write(string $id, string $data): bool
     {
         $statement = $this->connection->prepare(
-            'INSERT INTO sessions (id, data, last_activity)
+            'INSERT INTO php_sessions (id, data, last_activity)
              VALUES (:id, :data, :last_activity)
              ON DUPLICATE KEY UPDATE
                 data = VALUES(data),
@@ -101,7 +101,7 @@ final class DatabaseSessionHandler implements
     public function destroy(string $id): bool
     {
         $statement = $this->connection->prepare(
-            'DELETE FROM sessions WHERE id = :id'
+            'DELETE FROM php_sessions WHERE id = :id'
         );
 
         return $statement->execute([
@@ -114,7 +114,7 @@ final class DatabaseSessionHandler implements
         $expiresAt = time() - $max_lifetime;
 
         $statement = $this->connection->prepare(
-            'DELETE FROM sessions WHERE last_activity < :expires_at'
+            'DELETE FROM php_sessions WHERE last_activity < :expires_at'
         );
 
         $statement->execute([
@@ -135,7 +135,7 @@ final class DatabaseSessionHandler implements
 
         $statement = $this->connection->prepare(
             'SELECT 1
-             FROM sessions
+             FROM php_sessions
              WHERE id = :id
              AND last_activity > :expires_at
              LIMIT 1'

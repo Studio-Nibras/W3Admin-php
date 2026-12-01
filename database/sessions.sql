@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT EXISTS `sessions` (
+CREATE TABLE IF NOT EXISTS `php_sessions` (
     `id` VARCHAR(128) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     `data` MEDIUMBLOB NOT NULL,
     `last_activity` INT UNSIGNED NOT NULL,
