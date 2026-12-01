@@ -1,0 +1,17 @@
+/node_modules/
+/vendor/
+/public/assets/css/app.css
+
+.env
+.env.*
+!.env.example
+
+/storage/logs/*
+!/storage/logs/.gitkeep
+
+.DS_Store
+Thumbs.db
+*.log
+.vercel/
+
+/database/w3schools.sql

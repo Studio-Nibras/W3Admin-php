@@ -1,0 +1,14 @@
+{
+  "name": "w3admin-php",
+  "version": "1.0.0",
+  "private": true,
+  "description": "W3Admin PHP Native Dashboard",
+  "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./resources/css/input.css -o ./public/assets/css/app.css --watch",
+    "build": "npx @tailwindcss/cli -i ./resources/css/input.css -o ./public/assets/css/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
